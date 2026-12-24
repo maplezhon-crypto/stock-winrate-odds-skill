@@ -1,89 +1,89 @@
 ---
 name: stock-winrate-odds
-description: 个股基本面“胜率（盾）× 赔率（剑）× 四象限”研究工作流（Community Lite 社区版）。当需要按产业第一性拆解上市公司赚钱机制、穿透单季财报边际增速（Δg）与真实单季毛利率、排查上下游议价权侵蚀，并将半年/一年投资性价比落位到胜率×赔率四象限时激活本 Skill。
+description: First-principles fundamental equity research workflow evaluating 6-month and 12-month Win-Rate (Shield) × Asymmetric Odds (Sword) × 4-Quadrant placement (Community Lite). Activate when analyzing a public company's business model, auditing single-quarter growth acceleration (Δg) and true single-quarter gross margins, probing supply-chain pricing power erosion, or assessing risk-reward attractiveness across US, HK, or A-share equities.
 ---
 
-# 个股胜率 × 赔率 × 四象限研究工作流（Community Lite 社区版）
+# Stock Win-Rate × Odds × 4-Quadrant Research Workflow (Community Lite)
 
-> **免责声明**：本 Skill 仅提供结构化基本面投研思维框架与财报算术校验工具，所有输出仅供学术交流与 AI Agent 工作流研究，**不构成任何证券投资建议或买卖依据**。
+> **Disclaimer**: This Skill provides a structured fundamental research framework and deterministic financial arithmetic checks for educational and engineering purposes only. **Nothing produced constitutes investment advice.**
 
-本工作流旨在纠正通用大模型在股票分析中的两大通病：
-1. **漫无目的堆砌公关通稿**：不区分生意本质，把新闻热词当核心竞争力；
-2. **心算财务指标与双重扣分**：直接拿半年报/三季报累计数拍脑袋，或在扣减确定性后又单边锁死估值弹性。
-
----
-
-## 一、五阶段标准研究流（严禁跳步）
-
-### 阶段 0：认清门牌号与时间窗口
-1. 锁定证券全称、代码（严格隔离同名公司或未注入上市公司的集团资产）、交易币种与精确参考收盘价（及日期）。
-2. 明确从参考价起算的**半年目标日**与**一年目标日**。
-3. 陌生标的仅用最小动作核实主营业务构成（明确靠卖什么赚钱），**不在此步漫无目的搜全网新闻**。
-
-### 阶段 1：【先立尺子】从第一性拆解赚钱机制（R1–R5 必查清单）
-在搜集外部资讯前，必须先从生意本质立好《核心驱动指标尺子》：
-- **赚钱机制一句话**：谁付钱、为什么买单、`销量 × 单价 × 结构 − 成本 − 费用 − 少数股东损益` 如何变成普通股股东可支配的归母净利与自由现金流。
-- **R1 存量基本盘量价杠杆**：决定主体毛利的核心物理量与价格指标；
-- **R2 成本传导与结构剪刀差**：原材料/燃料波动能否顺畅向下游传导，涨价是否被产品规格升级的新增 BOM 成本抵消；
-- **R3 第二曲线成色与四大议价权侵蚀探针**：新业务真实阶段（研发 / 送样验证 / 首单小批 / 规模复购）；必查 ①替代技术路线、②**下游大客户参股/分包扶持第二供应商压价**、③客户自研、④扩产价格战；
-- **R4 微观财务手术刀与资产负债表排雷**：紧邻单季增速变化 `Δg`、真实单季毛利率、全年一致预期剩余所需利润，以及应收/合同资产、少数股东损益分流、历史减值惯例、大股东质押与受限资金；
-- **R5 股东真实回报与筹码供需**：持有期有权取得的现金分红（严防重复计息）、再融资/增发潜在摊薄与大额解禁。
-
-### 阶段 2：【按尺找资料】定向穿透一手证据
-1. **信源三级权重**：
-   - **A 级（主导判断）**：法定年报/季报 PDF 原文及附注、正式公告、官方招投标公示、监管文件；
-   - **B 级（交叉参照）**：具名带日期的机构盈利预测样本、行业协会统计（严防财报前旧高预测污染财报后新预期）；
-   - **C 级（仅作线索，禁入基准情景）**：未证实传闻与二手转述。
-2. **公司表态三分法**：严格区分 **未披露（记 `Unknown`，严禁推导为“没有该业务”或“已否认”） ≠ 拒绝置评 ≠ 明确书面否认**。
-
-### 阶段 3：【抓预期差 & 算清财务二阶导】
-1. **首屏强制做减法**：R1–R5 仅作全面体检防漏，最终必须收束出 **1–2 条当下真正决定股价胜负的核心预期差**，并为每条写出 **`主假说 vs 最强竞争性替代解释`** 及验证信号。
-2. **调用确定性脚本复算财报边际（严禁心算）**：
-   - 运行 `python3 scripts/quarter_delta_calc.py quarter-delta ...`：
-     - 将累计流量还原为单季 `Q1–Q4`，仅对**紧邻且可比**的连续季度计算同比增速 $g_t$ 与边际加速度 $\Delta g = g_t - g_{t-1}$（缺上季或负基数不可比时标为未知，严禁跨季相减伪造加速）；
-     - 先分别还原**单季毛利额**与**单季营收**再相除得出真实单季毛利率（严禁拿累计毛利率直接相减）；
-     - 核算 **`剩余所需利润 = 全年预期目标 − 已实现累计利润`**，对照上年同季检验达标难度。
-   - **业绩四分法**：严格拆开 ①是否增长（Growth）、②加速还是降速（`Δg`）、③是否超事前预期（Beat/Miss）、④预期在上修还是下修（Revision）。
-3. **情景构建与市场水温意识**：
-   - 构建内部自洽的 **有利（Bull）/ 基准（Base）/ 合理坏情景（Bear）**，并将多灾并发的极端黑天鹅单列为 **重压测试（Stress Case，仅作仓位与禁杠杆警示，不混入常规赔率分母）**；
-   - 估值倍数须结合当前全市场流动性水温（在存量震荡市水温下锚定普通非牛市年份的真实景气区间，既防单边死板压顶，也防盲目套用大牛市泡沫峰值）。*(注：完整版“大盘水温联动挂挡锁”、周期正常化双轨校验及含息三档价格条件带反推引擎见 Pro 版。)*
-
-### 阶段 4：【市场前置校准】三问一结
-- **一问（现价要求）**：按合理中枢倍数反推，当前市值隐含多高的归母利润门槛？对手盘为何愿意在此价卖出？
-- **二问（宏观与流动性水温）**：当前全市场成交量能、利率与汇率环境处于存量震荡还是放量进攻？
-- **三问（价格反应与供需）**：股价对近期利好/利空是正向确认、利空钝化还是持续破位（持续弱于同业必须反向排查遗漏硬伤）？
-
-### 阶段 5：【盾剑独立落四象限 & 5 行空头挑刺】
-1. **盾剑严格独立（严禁双重扣分）**：
-   - **胜率（盾，管确定性）**：按 `行业对 / 公司对 / 业绩对 / 价格对 / 有催化` 五维评估目标日取得绝对正总回报的把握（`高 / 中高 / 中 / 偏低 / 低` 或 `条件判断`）。新业务待验证、现金流偏弱等不确定性**只扣在胜率里**。
-   - **赔率（剑，管非对称弹性）**：评估 `看对潜在收益 ÷ 看错合理坏情景损失`（`< 1:1` 低赔率硬底线；`1:1 ~ 2:1` 均衡过渡；`≥ 2:1` 且乐观绝对总回报 `≥ +25%` 为高赔率区，其中 `≥ 3:1` 为一赔三极佳级）。
-2. **终局四象限落位（禁止“中×中”骑墙）**：
-   - **第一象限（高胜率 × 高赔率）**：黄金击球区（常规基准路径本身须稳健赚钱，且向上非对称弹性充足）；
-   - **第二象限（高胜率 × 低/均衡赔率）**：稳健底仓观察区（好公司但现价弹性温和，宜等回调增厚赔率）；
-   - **第三象限（低/中胜率 × 高赔率）**：期权博弈/错杀观察区（严禁重仓与杠杆，小仓试错紧盯验证节点）；
-   - **第四象限（低/偏低胜率 × 低/均衡赔率）**：回避/休息区。
-3. **5 行空头挑刺（必附）**：
-   - 在首屏末尾用 ≤ 5 行直接回答：**“假如半年/一年后这只票亏了 30%，最可能是哪一条核心假设看错了？当前同一批材料里最强的反证是什么？”**
+This workflow eliminates two common failure modes of general-purpose LLMs in equity research:
+1. **Summarizing PR fluff without a business ruler**: Confusing press-release narratives with shareholder cash flow;
+2. **Financial arithmetic hallucinations & double-counting**: Eyeballing YTD cumulative ratios or double-penalizing uncertainty across both Win-Rate and Bull-case multiples.
 
 ---
 
-## 二、首屏标准交付骨架
+## 1. Five-Stage Mandatory Sequence (Do Not Skip Stages)
+
+### Stage 0: Entity Identity & Horizon Lock
+1. Confirm full legal name, ticker (strictly isolate similarly named affiliates or unlisted parent-group assets), trading currency, and exact reference closing price (with timestamp).
+2. Lock the **6-Month Target Date** and **12-Month Target Date** measured from the reference price date.
+3. If unfamiliar with the ticker, verify only its primary revenue mix (what it sells and to whom)—**do not run broad web news searches before Stage 1**.
+
+### Stage 1: [Build the Ruler First] First-Principles Business Mechanics (`R1–R5`)
+Before gathering external commentary, construct the **Core Business Driver & Forensic Ruler**:
+- **First-Principles Profit Bridge**: Who pays, why they buy, and how `Volume × Price × Mix − Cost − OpEx − Impairments − Minority Interest` converts into parent-shareholder net income and free cash flow.
+- **R1 Core Volume & Pricing Levers**: Primary physical/contractual drivers of existing gross profit.
+- **R2 Cost Pass-Through & Upgrade BOM Spread**: Raw-material/fuel cost transmission; verify whether ASP increases are offset by spec-upgrade BOM cost increases (`Net Unit Margin Gain = ASP Delta − Upgrade BOM Delta`).
+- **R3 Second-Curve Stage & 4 Bargaining-Power Erosion Probes**: True commercialization stage (*R&D / Sample Testing / Pilot Order / Repeat Scale*); mandatory checks for ① substitute tech routes, ② **major customers funding/splitting orders to a 2nd/3rd supplier**, ③ customer in-house vertical integration, and ④ industry overcapacity price wars.
+- **R4 Financial Scalpel & Balance-Sheet Forensics**: Adjacent single-quarter growth acceleration `Δg`, true single-quarter gross margin, remaining profit needed to hit full-year consensus, receivables/contract-asset aging, minority-interest profit leakage, recurring Q4 impairments, controlling-shareholder share pledges, and restricted/captive-finance cash.
+- **R5 Shareholder Cash Return & Supply Overhang**: Ex-dividend cash dividends earned within each holding window (never double-count), secondary equity/convertible dilution, and lock-up expirations.
+
+### Stage 2: [Search by the Ruler] Targeted Primary Evidence Penetration
+1. **Three-Tier Source Hierarchy**:
+   - **Tier A (Primary Authority)**: Audited annual/interim/quarterly filing PDFs and footnotes, official exchange filings, official tender awards, regulatory texts;
+   - **Tier B (Cross-Check & Consensus)**: Named, dated analyst consensus samples and industry association data (strictly separate pre-earnings stale forecasts from post-earnings revisions);
+   - **Tier C (Leads Only — Never in Base Case)**: Unverified rumors and secondary commentary.
+2. **Tri-State Corporate Stance Rule**: Strictly distinguish **Undisclosed (mark `Unknown`; NEVER infer "company has no such business" or "company denied it") ≠ Declined to Comment ≠ Explicit Written Denial**.
+
+### Stage 3: [Capture Expectation Gaps & Run Deterministic Math]
+1. **Distill to 1–2 Core Decision Drivers**: Use `R1–R5` for exhaustive coverage, then narrow the executive summary to **1–2 decisive expectation gaps**, pairing each with **`Primary Hypothesis vs. Strongest Competing Counter-Explanation`** and a falsifiable leading indicator.
+2. **Run Deterministic Single-Quarter Math (Never Mental-Math Ratios)**:
+   - Execute `python3 scripts/quarter_delta_calc.py quarter-delta ...`:
+     - Restore standalone `Q1–Q4` figures from cumulative filings and compute $\Delta g = g_t - g_{t-1}$ **only across strictly adjacent comparable quarters** (leave unknown if an intermediate quarter is missing or prior base was negative);
+     - Compute true single-quarter gross margin by restoring **Single-Q Gross Profit** and **Single-Q Revenue** separately before dividing;
+     - Compute **`Remaining Profit Needed = Full-Year Consensus − Realized YTD Profit`** vs. prior-year seasonality.
+   - Separate four distinct questions: **① YoY Growth**, **② Acceleration (`Δg`)**, **③ Beat/Miss vs. Pre-Release Consensus**, and **④ Forward Estimate Revisions**.
+3. **Scenario Construction & Market-Regime Awareness**:
+   - Build internally consistent **Bull / Base / Reasonable Bear** cases, and isolate multi-disaster tail events into a standalone **Stress Case** (for position-sizing and no-leverage warnings—never stuff tail disasters into the standard Odds denominator).
+   - Anchor multiples to the current market liquidity regime: in non-bull / shrinking-volume consolidation regimes, anchor Bull multiples to **normal non-bull historical years** (avoiding both static bond-auditor caps and peak liquidity-bubble extrapolations). *(Full Market-Regime Valuation Gear Lock, through-cycle normalized PE dual-track checks, and ex-div 3-band price zone solvers are part of the Pro Edition.)*
+
+### Stage 4: [Pre-Conclusion Market Check] Three Questions & One Synthesis
+- **Q1 (Price-Implied Bar)**: What annualized parent profit is required to justify the current market cap at a fair mid-cycle multiple? Why is the counterparty willing to sell here?
+- **Q2 (Macro & Liquidity Regime)**: Is broader market volume expanding in a risk-on bull regime or consolidating in a stock-picking regime?
+- **Q3 (Price Reaction & Supply)**: Is price action confirming fundamentals, showing downside exhaustion on bad news, or breaking down relative to peers (persistent underperformance mandates a reverse audit for missed red flags)?
+
+### Stage 5: [Shield × Sword 4-Quadrant Placement & 5-Line Bear Pre-Mortem]
+1. **Strict Independence of Shield & Sword (No Double Penalization)**:
+   - **Win-Rate (Shield — Certainty)**: Qualitative likelihood (`High / Mid-High / Mid / Mid-Low / Low` or `Conditional`) of achieving an **absolute positive total return** by the target date across *Industry / Company / Financials / Price / Catalyst*. Commercial uncertainty penalizes Win-Rate only.
+   - **Odds (Sword — Asymmetry)**: `Bull Upside ÷ Reasonable Bear Downside` (`< 1:1` Low Odds; `1:1–2:1` Equilibrium; `≥ 2:1` **and** `≥ +25%` absolute Bull return = High Odds, with `≥ 3:1` as textbook 3-to-1 asymmetry).
+2. **Unambiguous 4-Quadrant Landing (Zero Fence-Sitting)**:
+   - **Quadrant I (High Win-Rate × High Odds)**: Rare Golden Zone (Base Case itself must deliver solid positive return ≥ +5%, plus ≥ 2:1 upside asymmetry);
+   - **Quadrant II (High Win-Rate × Low/Equilibrium Odds)**: Core Compounder / Wait-for-Pullback Zone;
+   - **Quadrant III (Low/Mid Win-Rate × High Odds)**: Asymmetric Optionality / Contrarian Zone (small sizing, zero leverage, milestone-driven);
+   - **Quadrant IV (Low/Mid-Low Win-Rate × Low/Equilibrium Odds)**: Avoid / Rest Zone.
+3. **5-Line Bear Pre-Mortem (Mandatory)**:
+   - Conclude the executive summary in ≤ 5 lines answering: **"If this position is down 30% at expiration, which core assumption most likely failed, and what is the strongest counter-evidence already visible in the filings?"**
+
+---
+
+## 2. Executive Summary Output Template
 
 ```markdown
-# 【证券全称（代码）】｜胜率×赔率研究简报
-**市场/币种**：... ｜ **参考价**：XX.XX 元（YYYY-MM-DD 收盘） ｜ **半年 / 一年目标日**：YYYY-MM-DD / YYYY-MM-DD
+# [Company Name (Ticker)] | Win-Rate × Odds Research Brief
+**Market/Currency**: ... | **Ref Price**: XX.XX (YYYY-MM-DD Close) | **Horizons**: 6M YYYY-MM-DD · 12M YYYY-MM-DD
 
-### 1. 赚钱机制与当下核心胜负手（1–2 条）
-- **第一性赚钱机制**：...
-- **核心胜负手（主假说 vs 最强反解释）**：...
+### 1. Business Mechanics & Core Decision Drivers (1–2 Items)
+- **First-Principles Profit Engine**: ...
+- **Key Expectation Gaps (Primary Hypothesis vs. Counter-Explanation)**: ...
 
-### 2. 三问一结（市场与水温校准）
-- **现价要求** / **市场水温** / **交易反馈** / **期限落点**
+### 2. Market Calibration (3 Questions & 1 Synthesis)
+- **Implied Bar** / **Liquidity Regime** / **Price & Supply Feedback** / **Horizon Calibration**
 
-### 3. 双期限“胜率 × 赔率 × 四象限”结论表
-| 目标窗口 | 胜率（盾）与五维依据 | 有利 / 基准 / 合理坏总回报 | 主赔率与四象限落位 | 关键改判触发条件 |
+### 3. Dual-Horizon "Win-Rate × Odds × 4-Quadrant" Matrix
+| Target Date | Win-Rate (Shield) & 5D Basis | Bull / Base / Reasonable Bear Return | Primary Odds & Quadrant | Key Re-Rating Triggers |
 |---|---|---|---|---|
 
-### 4. 空头挑刺（假如到期亏了 30%，最可能错在哪？）
-（≤ 5 行直击最脆弱假设与财报附注反证）
+### 4. Bear Pre-Mortem: If This Loses 30%, What Broke?
+(≤ 5 lines pinpointing the single most fragile assumption and primary filing counter-evidence)
 ```

@@ -1,38 +1,40 @@
-# 实战排雷与估值校准演示：某综合能源 + 算电协同转型标的（脱敏教学样本）
+# Forensic Audit & Valuation Calibration Showcase: Power Utility + AI-Compute Synergy Case
 
-> **学术与工程演示声明**：本案例用于演示 `stock-winrate-odds` 工作流如何通过 **“先立生意尺子（R1–R5） → 穿透财报 PDF 附注排雷 → 市场水温估值校准”** 纠偏大模型的常见分析盲区。文中数据取自历史公开定期报告复盘切片，**不构成任何投资建议**。
+**[English](./showcase_utility_energy_audit.md) | [简体中文](./showcase_utility_energy_audit_CN.md)**
+
+> **Educational Demonstration Notice**: This anonymized case illustrates how the `stock-winrate-odds` workflow uses **First-Principles R1–R5 Rulers → Filing PDF Footnote Penetration → Market-Regime Valuation Calibration** to correct standard LLM blind spots. Data reflects a historical filing slice for engineering demonstration only and **is not investment advice**.
 
 ---
 
-## 一、普通 AI 写法 vs 本工作流“先立尺子再扒 PDF”的差异
+## 1. Generic LLM Summary vs. R1–R5 Filing Footnote Audit
 
-当你直接问通用大模型：“某清洁能源+虚拟电厂+算力概念股跌了 60%，现在值得买吗？”
-- **普通大模型的套话**：罗列“公司加快算电协同 AIDC 布局、虚拟电厂管理负荷超 30GW、近期跌幅较大估值具备吸引力”。
-- **本工作流（先立 R1–R5 尺子再去翻财报附注原件）在 3 分钟内扒出的 4 个硬核真相**：
+Ask a standard LLM: *"A clean-energy utility pivoting into Virtual Power Plants (VPP) and AI Data Center (AIDC) compute is down 60% from its highs—is it a bargain?"*
+- **Generic LLM Response**: Recites PR highlights (*"accelerating AIDC compute clusters, >30 GW managed VPP load, attractive valuation after a 60% pullback"*).
+- **`stock-winrate-odds` R1–R5 Footnote Audit (Uncovered in 3 Minutes from Primary Filings)**:
 
-| 体检尺子 | 市场宣传/表面现象 | 穿透年报/半年报/三季报 PDF 附注后的客观实证 | 对胜率（盾）的影响 |
+| Ruler Probe | PR Narrative / Surface Appearance | Verified Primary Filing & Footnote Reality | Impact on Win-Rate (Shield) |
 |---|---|---|---|
-| **R3 新曲线真伪收入** | 热炒“AIDC 智算中心 + 算电协同 + 虚拟电厂”三大风口 | ① 唯一真改善是 **电力交易服务收入上半年同比 `+92.99%` 至 `3.81 亿元`**（带动能源服务毛利率升至 `46.59%`），但传统电热仍占总毛利 `63%`；<br>② **算力业务**在互动平台自认“占比较低、归入其他业务”，而财报附注里整个“其他业务”收入合计仅 `1.13 亿元`（母公司对智算子公司 `4.25 亿` 实为内部往来而非外部订单）；<br>③ **新型储能募投项目**刚公告延期一年完工。 | 剥离未入表题材泡沫，只承认电力交易服务的真实增量 |
-| **R4 股东真实留存** | 前三季度合并净利润同比多赚 `+1.27 亿元`，看似稳健增长 | 拆解利润表归属发现：**少数股东损益同比多拿走了 `0.98 亿元`（占比从 `14.6%` 跳升至 `22.4%`），真正落到普通股股东口袋里的归母净利只多赚了 `+0.30 亿元`！** 且经营现金流净额还差 `5.63 亿元` 才够覆盖资本开支。 | 识别“合并报表增长 ≠ 普通股股东赚钱” |
-| **R4 单季 `Δg` 与减值惯例** | 前三季累计归母 `7.92 亿元`，全年一致预期 `9.91 亿元`（看似已完成 80%） | 调用 `quarter_delta_calc.py` 还原单季：Q3 真实单季毛利率从 Q2 的 `32.40%` 回落至 `28.66%`；Q4 需净赚 `1.99 亿元` 才能达标，但公司**前两年 Q4 单季连续亏损**（上年全年计提资产与信用减值达 `5.08 亿元`），今年 Q4 减值容错空间仅约 `0.37 亿元`。 | 暴露年末审计减值的核心脆弱点 |
-| **R5 治理与筹码排雷** | 实控人层面突发立案调查导致股价 5 日急跌 `-15.8%` | 资产负债率 `64.21%`，控股股东一致行动人持股中 **`50.84%` 处于质押状态**（另附股东可交换债换股期临近）。 | 胜率严格定为 `偏低（条件判断）`，严禁重仓与杠杆 |
+| **R3 New-Curve Revenue Reality** | Touted as an "AIDC Compute + RWA + Virtual Power Plant" play | ① **Only one segment has real traction**: Power trading service revenue grew **`+92.99%` YoY to `381M`** in H1 (lifting energy-service gross margin to `46.59%`), while traditional power/steam cogeneration still contributes `63%` of total gross profit.<br>② **AI Compute is immaterial**: Management acknowledged on the exchange Q&A platform that compute revenue is *"small and grouped under Other Revenue"*—and filing footnotes show *entire* Other Revenue is just `113M` (`425M` receivable from its compute subsidiary is intercompany, not external customer billing).<br>③ **Energy-storage fundraising project** was just delayed by 12 months. | Strips unbooked theme hype out of Base Case; credits only verified trading-service growth |
+| **R4 Shareholder Retention Bridge** | Consolidated 9M net profit rose `+127M` YoY—looks like steady growth | Profit attribution footnote reveals **minority shareholders captured `+98M` (`77%`) of the incremental profit** (minority share jumped from `14.6%` to `22.4%`), leaving **only `+30M` for parent common shareholders**, while operating cash flow fell `563M` short of CapEx. | Exposes *"Consolidated growth ≠ Common shareholder return"* |
+| **R4 Single-Q `Δg` & Q4 Impairment Pattern** | 9M parent net profit reached `792M` (~80% of `991M` full-year consensus) | Running `quarter_delta_calc.py` reveals true Q3 gross margin slipped from `32.40%` (Q2) to `28.66%`. Hitting consensus requires `199M` in Q4—yet **the company posted Q4 net losses two years in a row** (`508M` credit & asset impairments booked last year), leaving only ~`37M` of Q4 impairment headroom. | Pinpoints year-end audit impairment as the decisive 6M bottleneck |
+| **R5 Governance & Supply Overhang** | Stock dropped `-15.8%` in 5 days after controlling-shareholder regulatory probe | Debt-to-asset ratio sits at `64.21%`, and **`50.84%` of the controlling group's shares are pledged** (plus an exchangeable bond entering its conversion window). | Caps Win-Rate at `Mid-Low (Conditional)`; strictly forbids heavy sizing or leverage |
 
 ---
 
-## 二、为什么很多 AI 估值要么“死板得像债券会计”，要么“乐观得像牛市吹票”？
+## 2. Three Stages of Valuation Evolution: Why Both "Bond-Auditor AI" and "Bull-Market Rearview" Fail
 
-在该案例的实战打磨中，我们完整经历了三次估值进化（这也是 Pro 版 **“大盘水温联动挂挡锁”** 的由来）：
+During live testing on this case, valuation modeling evolved through three distinct stages—giving birth to the Pro Edition's **Market-Regime Valuation Gear Lock**:
 
-| 迭代阶段 | 乐观 Bull / 悲观 Bear 建模方式 | 算出的赔率与象限 | 复盘暴露的致命问题 |
+| Calibration Iteration | Bull / Bear Modeling Approach | Resulting Odds & Quadrant | Post-Mortem Diagnosis |
 |---|---|---|---|
-| **第 1 版：AI 审计师偏见（过度保守）** | 扣完胜率后，又把乐观 PE 死锁在纯火电苦力估值 `18x`；同时把“所有坏事同时爆发、跌穿 5 年历史最低价一半（`-54%`）”的黑天鹅塞进常规赔率分母 | **`0.80 : 1`**<br>（第四象限死票） | **违反“盾剑独立”**：往下按极端双杀砍穿历史极值，往上连事件大跌前的常态估值都不让回，人为消灭了所有第三象限错杀博弈机会 |
-| **第 2 版：无脑套用近 5 年高分位（牛市幻觉）** | 剔除黑天鹅分母后，乐观情景直接借用了当年上半年大牛市题材疯炒退潮半山腰的 `23–24x PE`（并在首屏并列 `42x` 前高情绪价） | **`4.59 : 1`**<br>（看似暴利神票） | **忽略大盘水温切换**：当年 `25+ 元` 是大牛市流动性喂出来的泡沫，没人知道明年是不是大牛市；在缩量存量市里借用牛市余温估值会诱导高位接飞刀 |
-| **第 3 版：大盘水温联动挂挡锁（最终定稿）** | 鉴于当下全市场处于 `1.4 万亿` 存量震荡水温，**默认明年不是大牛市**：剔除牛市疯炒年份，只锚定过去**普通非牛市年份**的常态景气修复区间（`19–19.5x`）与常态低谷（`13.5–14x`），极端连环爆雷单列为 `Stress Case` 控仓 | **`2.18 ~ 2.60 : 1`**<br>（第三象限边缘：刚够门槛的轻仓错杀观察，无息则退回均衡） | **回归实战常识**：既不把错杀票一棍子拍死，也不在震荡市里画大牛市大饼；只有未来全市场真走出持续放量牛市或签下规模大单，才动态升挡 |
+| **Iteration 1: AI Bond-Auditor Bias (Overly Conservative)** | After penalizing Win-Rate, capped Bull PE at a static `18x` utility floor while stuffing a multi-disaster black swan (`-54%` crash to half of its 5-year historical low, `0.53x PB`) into the standard Bear denominator | **`0.80 : 1`**<br>(Quadrant IV — Dead Stock) | **Violated Shield/Sword Independence**: Brutal downside double-kill paired with timid upside cap artificially wiped out all Quadrant III contrarian setups |
+| **Iteration 2: Naive 5-Year High-Percentile Anchor (Bull Illusion)** | Separated Stress Case, but anchored Bull PE (`23–24x`) to the post-bubble slope of an earlier `42x PE` liquidity-driven theme bull market | **`4.59 : 1`**<br>(Apparent Home Run) | **Ignored Liquidity Regime Shift**: Nobody knows if next year brings a raging bull market; borrowing bull-market multiples in a shrinking-volume market lures investors into catching falling knives |
+| **Iteration 3: Market-Regime Valuation Gear Lock (Final)** | Given current consolidation market volume, **default to a non-bull market**: exclude bubble-year samples, anchor Bull (`19–19.5x`) and Reasonable Bear (`13.5–14x`) strictly to **normal non-bull historical years**, and isolate the `-55%` black swan in `Stress Case` | **`2.18 – 2.60 : 1`**<br>(Quadrant III Edge — Thin-margin contrarian watch; drops to `1.997:1` ex-dividend) | **Matches Institutional Common Sense**: Neither kills contrarian elasticity nor hallucinates bull-market multiples; higher multiples unlock *only* if market volume confirms a new bull regime or scale commercial contracts land |
 
 ---
 
-## 三、首屏输出切片示例
+## 3. Executive Summary Output Slice
 
-- **半年窗口**：胜率 **偏低（条件）** × 主赔率 **`2.18 : 1`（第三象限边缘）** —— 乐观修复 `+38.6%` / 基准 `-2.9%` / 合理坏 `-17.7%`（极端重压 `-35.1%` 单列禁杠杆）。若期间未及时获息，无息赔率仅 `1.997 : 1` 退回均衡过渡。
-- **【空头挑刺：假如到期亏了 30%，最可能错在哪？】**
-  最可能错在把合并报表利润增长当成了普通股股东可得回报。前三季合并净利多赚 `1.27 亿`，归母只多 `0.30 亿`；若年末大额减值重演且治理风波外溢抬高融资成本，债权人与少数股东将先于普通股东分走现金流。
+- **6-Month Horizon**: Win-Rate **Mid-Low (Conditional)** × Primary Odds **`2.18 : 1` (Quadrant III Edge)** — Bull `+38.6%` / Base `-2.9%` / Reasonable Bear `-17.7%` (Standalone Stress Case `-35.1%` for no-leverage control). Without assumed dividend capture, ex-div odds sit at `1.997 : 1` (Equilibrium border).
+- **[Bear Pre-Mortem: If This Loses 30%, What Broke?]**
+  Mistaking consolidated profit growth for common-shareholder cash return. Consolidated 9M profit rose `127M`, but parent profit rose only `30M`. If year-end asset impairments recur alongside governance spillover raising refinancing costs, creditors and minority partners claim cash flow ahead of common equity.
